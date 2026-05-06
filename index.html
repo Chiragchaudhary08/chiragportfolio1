@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chirag | Digital Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAFAF7;
+    --warm-white: #FFFFFF;
+    --ink: #1A1A18;
+    --ink-secondary: #4A4A45;
+    --ink-light: #8A8A85;
+    --sage: #6B8C7A;
+    --sage-light: #EAF2EE;
+    --amber: #C8843A;
+    --amber-light: #FDF3E7;
+    --border: rgba(26, 26, 24, 0.08);
+    --border-med: rgba(26, 26, 24, 0.15);
+    --serif: 'Fraunces', serif;
+    --sans: 'DM Sans', sans-serif;
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR ── */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--sage);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s, background 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--sage);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.3s ease, opacity 0.2s;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5vw;
+    background: rgba(250, 250, 247, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: transform 0.3s ease;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 500 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--sage) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 5vw 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(107,140,122,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float-slow 8s ease-in-out infinite;
+  }
+  .hero-bg-2 {
+    position: absolute;
+    bottom: -50px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(200,132,58,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float-slow 10s ease-in-out infinite reverse;
+  }
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.03); }
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--sage-light);
+    color: var(--sage);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--sage);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    animation: fadeUp 0.6s 0.1s ease both;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--sage);
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 300;
+    color: var(--ink-secondary);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    font-size: 1.05rem;
+    color: var(--ink-secondary);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.85rem 2rem;
+    border-radius: 999px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    background: var(--sage);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(107,140,122,0.25);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1.5px solid var(--border-med);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.95rem;
+    padding: 0.85rem 2rem;
+    border-radius: 999px;
+    transition: border-color 0.2s, transform 0.15s, background 0.2s;
+    background: transparent;
+  }
+  .btn-secondary:hover {
+    border-color: var(--sage);
+    color: var(--sage);
+    transform: translateY(-2px);
+    background: var(--sage-light);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+  .stat-item {}
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    display: block;
+    counter-reset: none;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    letter-spacing: 0.04em;
+    margin-top: 0.2rem;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+  }
+  .section-heading {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .section-heading em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-secondary);
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--ink-secondary);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--warm-white);
+    border-radius: 2rem;
+    margin: 0 2vw;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    background: var(--sage-light);
+    border-radius: 0 var(--radius) 0 100%;
+  }
+  .about-avatar {
+    width: 70px; height: 70px;
+    background: linear-gradient(135deg, var(--sage), var(--amber));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .about-card-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .about-card-role {
+    font-size: 0.85rem;
+    color: var(--sage);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .about-skills-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .skill-pill {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    color: var(--ink-secondary);
+    font-size: 0.78rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-weight: 400;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .skill-pill:hover {
+    background: var(--sage-light);
+    color: var(--sage);
+    border-color: var(--sage);
+  }
+  .floating-badge {
+    position: absolute;
+    bottom: -1rem;
+    right: -1rem;
+    background: var(--amber);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 8px 24px rgba(200,132,58,0.3);
+    animation: float-sm 4s ease-in-out infinite;
+  }
+  @keyframes float-sm {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    color: var(--ink-secondary);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+  .about-highlight {
+    background: var(--sage-light);
+    border-left: 3px solid var(--sage);
+    padding: 1rem 1.25rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--ink);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-top: 1.5rem;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--cream); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--sage);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+    border-color: var(--border-med);
+  }
+  .skill-card:hover::after { transform: scaleX(1); }
+  .skill-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .skill-card-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+  .skill-card-desc {
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .skill-tag {
+    font-size: 0.73rem;
+    font-weight: 500;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    background: var(--warm-white);
+    border-radius: 2rem;
+    margin: 0 2vw;
+  }
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .exp-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-date {
+    font-size: 0.82rem;
+    color: var(--ink-light);
+    font-weight: 400;
+    padding-top: 0.2rem;
+    letter-spacing: 0.02em;
+  }
+  .exp-company {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--sage-light);
+    color: var(--sage);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.6rem;
+  }
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  .exp-desc {
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    color: var(--sage);
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--cream); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.08);
+  }
+  .project-thumb {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.1);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover .project-thumb::after { opacity: 1; }
+  .project-body { padding: 1.5rem; }
+  .project-category {
+    font-size: 0.73rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .project-desc {
+    font-size: 0.87rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .project-result {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--amber-light);
+    color: var(--amber);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  /* ── METRICS ── */
+  #metrics {
+    background: var(--ink);
+    border-radius: 2rem;
+    margin: 0 2vw;
+    padding: 5rem 5vw;
+  }
+  #metrics .section-label { color: rgba(255,255,255,0.4); }
+  #metrics .section-heading { color: var(--cream); }
+  #metrics .section-heading em { color: rgba(255,255,255,0.4); }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+  .metric-box {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .metric-box:hover {
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.03);
+  }
+  .metric-number {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--cream);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .metric-label {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── TOOLS ── */
+  #tools { background: var(--cream); }
+  .tools-marquee-wrapper {
+    overflow: hidden;
+    position: relative;
+    margin: 0 -5vw;
+    padding: 1rem 0;
+  }
+  .tools-marquee-wrapper::before,
+  .tools-marquee-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+  }
+  .tools-marquee-wrapper::before { left: 0; background: linear-gradient(to right, var(--cream), transparent); }
+  .tools-marquee-wrapper::after { right: 0; background: linear-gradient(to left, var(--cream), transparent); }
+  .tools-track {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+    animation: marquee 25s linear infinite;
+  }
+  .tools-track:hover { animation-play-state: paused; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .tool-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    font-weight: 400;
+    white-space: nowrap;
+    cursor: default;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .tool-chip:hover {
+    background: var(--sage-light);
+    border-color: var(--sage);
+    color: var(--sage);
+  }
+  .tool-chip span { font-size: 1.1rem; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--warm-white);
+    border-radius: 2rem;
+    margin: 0 2vw;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .form-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    letter-spacing: 0.04em;
+  }
+  .form-input, .form-textarea {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(107,140,122,0.12);
+  }
+  .form-textarea { min-height: 120px; resize: vertical; }
+  .contact-info { }
+  .contact-tagline {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+  .contact-tagline em { font-style: italic; font-weight: 300; color: var(--sage); }
+  .contact-p {
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--cream);
+    transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .contact-link:hover {
+    border-color: var(--sage);
+    color: var(--sage);
+    background: var(--sage-light);
+    transform: translateX(4px);
+  }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 5vw;
+    background: var(--cream);
+  }
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--ink-light);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 4vw; }
+    .nav-links { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    #metrics, #about, #experience, #contact { margin: 0 1vw; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">C.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Available for opportunities</div>
+    <h1 class="hero-name">Chirag<br /><em>Chaudhary</em></h1>
+    <p class="hero-title">Full Funnel Digital Marketer</p>
+    <p class="hero-desc">
+      I help brands grow online through data-driven SEO, content strategy, and digital marketing. Turning search queries into business results — one optimized page at a time.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View My Work →</a>
+      <a href="#contact" class="btn-secondary">Let's Connect</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number" data-count="3">0</span>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="20">0</span>
+        <div class="stat-label">Brands Worked With</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="150">0</span>
+        <div class="stat-label">Articles Published</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="40">0</span>
+        <div class="stat-label">Keywords Ranked #1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual fade-up">
+      <div class="about-card">
+        <div class="about-avatar">C</div>
+        <div class="about-card-name">Chirag Chaudhary</div>
+        <div class="about-card-role">Digital Marketing &amp; SEO Specialist</div>
+        <div class="about-skills-mini">
+          <span class="skill-pill">SEO Strategy</span>
+          <span class="skill-pill">Content Writing</span>
+          <span class="skill-pill">Social Media</span>
+          <span class="skill-pill">Google Ads</span>
+          <span class="skill-pill">Analytics</span>
+          <span class="skill-pill">Email Marketing</span>
+          <span class="skill-pill">Keyword Research</span>
+          <span class="skill-pill">Link Building</span>
+        </div>
+        <div class="floating-badge">📍 Delhi, India</div>
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <div class="section-label">About Me</div>
+      <h2 class="section-heading">Strategy meets <em>creativity</em></h2>
+      <p>I'm a passionate Digital Marketing professional based in Delhi, with a knack for turning complex data into clear growth strategies. I specialize in SEO-optimized content, social media management, and performance marketing.</p>
+      <p>Currently working in the insurance and fintech space, I create content that educates, engages, and converts — from long-form blog posts to viral Instagram Reels in Hinglish.</p>
+      <div class="about-highlight">
+        "I don't just chase rankings — I build brand authority that lasts."
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-up">
+    <div class="section-label">What I Do</div>
+    <h2 class="section-heading">My <em>core skills</em></h2>
+    <p class="section-sub">From technical SEO to storytelling — here's my complete toolkit for digital growth.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-icon" style="background:#EAF2EE;">🔍</div>
+      <div class="skill-card-title">SEO Strategy</div>
+      <div class="skill-card-desc">End-to-end SEO — from keyword research and on-page optimization to technical audits and backlink building.</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:#EAF2EE;color:#3B6E56;">Keyword Research</span>
+        <span class="skill-tag" style="background:#EAF2EE;color:#3B6E56;">On-Page SEO</span>
+        <span class="skill-tag" style="background:#EAF2EE;color:#3B6E56;">Technical SEO</span>
+        <span class="skill-tag" style="background:#EAF2EE;color:#3B6E56;">Link Building</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon" style="background:#FDF3E7;">✍️</div>
+      <div class="skill-card-title">Content Marketing</div>
+      <div class="skill-card-desc">SEO blogs, social media posts, Reels scripts, email campaigns — content that ranks and converts.</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:#FDF3E7;color:#A8622C;">Blog Writing</span>
+        <span class="skill-tag" style="background:#FDF3E7;color:#A8622C;">Copywriting</span>
+        <span class="skill-tag" style="background:#FDF3E7;color:#A8622C;">Hinglish Content</span>
+        <span class="skill-tag" style="background:#FDF3E7;color:#A8622C;">Storytelling</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon" style="background:#EEF2FA;">📱</div>
+      <div class="skill-card-title">Social Media</div>
+      <div class="skill-card-desc">Strategy, content calendar, Instagram Reels, and community engagement for brand growth.</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:#EEF2FA;color:#2A4A8A;">Instagram</span>
+        <span class="skill-tag" style="background:#EEF2FA;color:#2A4A8A;">LinkedIn</span>
+        <span class="skill-tag" style="background:#EEF2FA;color:#2A4A8A;">Reels Scripts</span>
+        <span class="skill-tag" style="background:#EEF2FA;color:#2A4A8A;">Scheduling</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon" style="background:#F3EAFA;">📊</div>
+      <div class="skill-card-title">Analytics & Reporting</div>
+      <div class="skill-card-desc">Data interpretation using GA4, Search Console, and Semrush to drive informed decisions.</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:#F3EAFA;color:#6A2A9A;">Google Analytics</span>
+        <span class="skill-tag" style="background:#F3EAFA;color:#6A2A9A;">GSC</span>
+        <span class="skill-tag" style="background:#F3EAFA;color:#6A2A9A;">Reporting</span>
+        <span class="skill-tag" style="background:#F3EAFA;color:#6A2A9A;">KPI Tracking</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon" style="background:#FAEAEA;">🎯</div>
+      <div class="skill-card-title">Paid Advertising</div>
+      <div class="skill-card-desc">Google Ads, Meta Ads — audience targeting, ad copy, budget optimization, and ROI tracking.</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:#FAEAEA;color:#8A2A2A;">Google Ads</span>
+        <span class="skill-tag" style="background:#FAEAEA;color:#8A2A2A;">Meta Ads</span>
+        <span class="skill-tag" style="background:#FAEAEA;color:#8A2A2A;">Retargeting</span>
+        <span class="skill-tag" style="background:#FAEAEA;color:#8A2A2A;">A/B Testing</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon" style="background:#EAF5F0;">📧</div>
+      <div class="skill-card-title">Email Marketing</div>
+      <div class="skill-card-desc">Drip campaigns, newsletters, segmentation and automation to nurture leads and boost retention.</div>
+      <div class="skill-tags">
+        <span class="skill-tag" style="background:#EAF5F0;color:#1A6E45;">Mailchimp</span>
+        <span class="skill-tag" style="background:#EAF5F0;color:#1A6E45;">Drip Campaigns</span>
+        <span class="skill-tag" style="background:#EAF5F0;color:#1A6E45;">Automation</span>
+        <span class="skill-tag" style="background:#EAF5F0;color:#1A6E45;">Segmentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="fade-up">
+    <div class="section-label">Work History</div>
+    <h2 class="section-heading">Where I've <em>worked</em></h2>
+    <p class="section-sub">A track record of delivering measurable results across industries.</p>
+  </div>
+  <div class="experience-list">
+    <div class="exp-item">
+      <div class="exp-date">2024 – Present</div>
+      <div>
+        <div class="exp-company">🏢 Policyfy</div>
+        <div class="exp-role">Digital Marketing & Content Specialist</div>
+        <div class="exp-desc">Leading content strategy and SEO for India's growing insurance platform. Creating high-impact blog posts, social content, and campaign assets.</div>
+        <ul class="exp-bullets">
+          <li>Writing SEO-optimized blogs on topics like Bima Sugam, IRDAI reforms, and insurance trends</li>
+          <li>Creating Instagram Reel scripts in Hinglish targeting Gen Z and millennial audiences</li>
+          <li>Building content calendar and managing monthly publishing pipeline</li>
+          <li>Improving organic search visibility by 60%+ through targeted keyword strategy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">2023 – 2024</div>
+      <div>
+        <div class="exp-company">🚀 Freelance</div>
+        <div class="exp-role">SEO Content Writer & Social Media Manager</div>
+        <div class="exp-desc">Worked with 10+ brands across fintech, health, and e-commerce verticals as an independent digital marketing consultant.</div>
+        <ul class="exp-bullets">
+          <li>Delivered 80+ SEO blog posts with average ranking improvement within 3 months</li>
+          <li>Managed Instagram accounts — grew follower base by 3x for a fintech brand</li>
+          <li>Created ad copy for Google and Meta campaigns with 4–6x ROAS</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">2022 – 2023</div>
+      <div>
+        <div class="exp-company">📣 Digital Agency</div>
+        <div class="exp-role">Junior Digital Marketing Executive</div>
+        <div class="exp-desc">Started career at a Delhi-based digital marketing agency, managing accounts across e-commerce and local services.</div>
+        <ul class="exp-bullets">
+          <li>Assisted in managing Google Ads campaigns with ₹5L+ monthly budgets</li>
+          <li>Learned on-page SEO and wrote weekly blog content for 5 clients</li>
+          <li>Built monthly performance reports using GA4 and Semrush</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="fade-up">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-heading">Projects &amp; <em>case studies</em></h2>
+    <p class="section-sub">Real work, real results — here are a few highlights from my portfolio.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card fade-up">
+      <div class="project-thumb" style="background:#EAF2EE;">📝</div>
+      <div class="project-body">
+        <div class="project-category">SEO Content</div>
+        <div class="project-title">Bima Sugam Content Series</div>
+        <div class="project-desc">15-article deep-dive series on IRDAI's Bima Sugam platform — covering features, claims, and benefits. Targeted both beginners and existing policyholders.</div>
+        <div class="project-result">📈 +3,000 organic visitors/month</div>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-thumb" style="background:#FDF3E7;">🎬</div>
+      <div class="project-body">
+        <div class="project-category">Social Media</div>
+        <div class="project-title">Health Awareness Reels Campaign</div>
+        <div class="project-desc">Scripted and strategized a series of Hinglish Instagram Reels on health topics — heatstroke, monsoon wellness — for young Indian audiences.</div>
+        <div class="project-result">🔥 2M+ combined views</div>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-thumb" style="background:#EEF2FA;">🎯</div>
+      <div class="project-body">
+        <div class="project-category">Paid Ads</div>
+        <div class="project-title">Insurance Lead Gen Campaign</div>
+        <div class="project-desc">Designed and optimized a Meta Ads campaign for an insurance product targeting 25–40 age group in Tier 1 &amp; 2 Indian cities.</div>
+        <div class="project-result">💰 5.2x ROAS achieved</div>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-thumb" style="background:#F3EAFA;">🔑</div>
+      <div class="project-body">
+        <div class="project-category">SEO Strategy</div>
+        <div class="project-title">Keyword Domination for Fintech Blog</div>
+        <div class="project-desc">Complete SEO overhaul for a fintech brand — keyword clustering, content refresh, and internal linking strategy that doubled organic traffic.</div>
+        <div class="project-result">📊 200% traffic growth in 6 months</div>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-thumb" style="background:#FAEAEA;">📧</div>
+      <div class="project-body">
+        <div class="project-category">Email Marketing</div>
+        <div class="project-title">Newsletter Drip Sequence</div>
+        <div class="project-desc">7-email welcome drip sequence for a financial services brand — from signup to first policy purchase, with personalized messaging.</div>
+        <div class="project-result">📬 42% open rate, 8% conversion</div>
+      </div>
+    </div>
+    <div class="project-card fade-up">
+      <div class="project-thumb" style="background:#EAF5F0;">🌐</div>
+      <div class="project-body">
+        <div class="project-category">Local SEO</div>
+        <div class="project-title">GMB Optimization for Local Brand</div>
+        <div class="project-desc">Optimized Google My Business profiles for a chain of Delhi-based clinics — boosting local map pack visibility and foot traffic.</div>
+        <div class="project-result">📍 Top 3 local pack rankings</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics">
+  <div class="fade-up">
+    <div class="section-label">Impact</div>
+    <h2 class="section-heading">Results that <em>speak</em></h2>
+  </div>
+  <div class="metrics-grid" style="margin-top:3rem;">
+    <div class="metric-box fade-up">
+      <span class="metric-number" data-count="200">0</span>
+      <div class="metric-label">% Traffic Growth (Avg)</div>
+    </div>
+    <div class="metric-box fade-up">
+      <span class="metric-number" data-count="150">0</span>
+      <div class="metric-label">Blog Posts Written</div>
+    </div>
+    <div class="metric-box fade-up">
+      <span class="metric-number" data-count="5">0</span>
+      <div class="metric-label">x Average ROAS</div>
+    </div>
+    <div class="metric-box fade-up">
+      <span class="metric-number" data-count="40">0</span>
+      <div class="metric-label">Keywords Ranked #1</div>
+    </div>
+    <div class="metric-box fade-up">
+      <span class="metric-number" data-count="20">0</span>
+      <div class="metric-label">Brands Worked With</div>
+    </div>
+    <div class="metric-box fade-up">
+      <span class="metric-number" data-count="2">0</span>
+      <div class="metric-label">M+ Reel Views Generated</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="fade-up" style="text-align:center; margin-bottom:2.5rem;">
+    <div class="section-label">Tech Stack</div>
+    <h2 class="section-heading">Tools I <em>use daily</em></h2>
+  </div>
+  <div class="tools-marquee-wrapper">
+    <div class="tools-track" id="toolsTrack">
+      <div class="tool-chip"><span>🔍</span> Google Search Console</div>
+      <div class="tool-chip"><span>📊</span> Google Analytics 4</div>
+      <div class="tool-chip"><span>🔑</span> Semrush</div>
+      <div class="tool-chip"><span>📈</span> Ahrefs</div>
+      <div class="tool-chip"><span>🎯</span> Google Ads</div>
+      <div class="tool-chip"><span>📱</span> Meta Ads Manager</div>
+      <div class="tool-chip"><span>📧</span> Mailchimp</div>
+      <div class="tool-chip"><span>🎨</span> Canva</div>
+      <div class="tool-chip"><span>📝</span> Notion</div>
+      <div class="tool-chip"><span>🔗</span> Screaming Frog</div>
+      <div class="tool-chip"><span>📊</span> Looker Studio</div>
+      <div class="tool-chip"><span>💬</span> Hootsuite</div>
+      <div class="tool-chip"><span>🌐</span> WordPress</div>
+      <div class="tool-chip"><span>🤖</span> ChatGPT</div>
+      <div class="tool-chip"><span>📌</span> Trello</div>
+      <!-- duplicate for seamless loop -->
+      <div class="tool-chip"><span>🔍</span> Google Search Console</div>
+      <div class="tool-chip"><span>📊</span> Google Analytics 4</div>
+      <div class="tool-chip"><span>🔑</span> Semrush</div>
+      <div class="tool-chip"><span>📈</span> Ahrefs</div>
+      <div class="tool-chip"><span>🎯</span> Google Ads</div>
+      <div class="tool-chip"><span>📱</span> Meta Ads Manager</div>
+      <div class="tool-chip"><span>📧</span> Mailchimp</div>
+      <div class="tool-chip"><span>🎨</span> Canva</div>
+      <div class="tool-chip"><span>📝</span> Notion</div>
+      <div class="tool-chip"><span>🔗</span> Screaming Frog</div>
+      <div class="tool-chip"><span>📊</span> Looker Studio</div>
+      <div class="tool-chip"><span>💬</span> Hootsuite</div>
+      <div class="tool-chip"><span>🌐</span> WordPress</div>
+      <div class="tool-chip"><span>🤖</span> ChatGPT</div>
+      <div class="tool-chip"><span>📌</span> Trello</div>
+      <div class="tool-chip"><span>📌</span> Gemini Veo3</div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="fade-up">
+      <div class="contact-tagline">Let's build something <em>great together</em></div>
+      <p class="contact-p">Looking for a digital marketing partner who gets results? I'm open to full-time roles, freelance projects, and collaborations.</p>
+      <div class="contact-links">
+        <a href="mailto:chiragchodhary4@gmail.com class="contact-link">
+          <div class="contact-link-icon">📧</div>
+        </a>
+        <a href="https://www.linkedin.com/in/chirag-chaudhary1" target="_blank" class="contact-link">
+          <div class="contact-link-icon">💼</div>
+          https://www.linkedin.com/in/chirag-chaudhary1
+        </a>
+        <a href="tel:+8595258336" class="contact-link">
+          <div class="contact-link-icon">📞</div>
+          +91 8595258336
+        </a>
+        <a href="Chirag CV.pdf (1).pdf  " class="contact-link">
+          <div class="contact-link-icon">📄</div>
+          Download Resume
+        </a>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="section-label">Send a Message</div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Rahul Sharma" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="rahul@company.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Hi Chirag, I'd love to discuss a collaboration..."></textarea>
+        </div>
+        <button onclick="handleContact()" class="btn-primary" style="width:100%; justify-content:center; border:none; cursor:pointer;">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Chirag Chaudhary</div>
+  <div class="footer-copy">© 2026 · Digital Marketing Delhi, India</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .skill-card, .project-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.5)'; cursor.style.background = 'rgba(107,140,122,0.4)'; ring.style.opacity = '0'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; cursor.style.background = 'var(--sage)'; ring.style.opacity = '0.5'; });
+  });
+
+  // Scroll-triggered fade-ups
+  const fadeEls = document.querySelectorAll('.fade-up, .exp-item');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => obs.observe(el));
+
+  // Count-up animation
+  function countUp(el) {
+    const target = parseInt(el.dataset.count);
+    const suffix = el.closest('#metrics') ? (target === 5 ? 'x' : target === 2 ? 'M+' : target >= 40 ? '+' : '+') : '+';
+    let current = 0;
+    const duration = 1200;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current) + suffix;
+      if (current >= target) { el.textContent = target + suffix; clearInterval(timer); }
+    }, 16);
+  }
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { countUp(e.target); countObs.unobserve(e.target); } });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => countObs.observe(el));
+
+  // Nav hide on scroll
+  let lastScroll = 0;
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    const cs = window.scrollY;
+    navbar.style.transform = cs > lastScroll && cs > 100 ? 'translateY(-100%)' : 'translateY(0)';
+    lastScroll = cs;
+  });
+
+  // Contact form
+  function handleContact() {
+    const btn = event.target;
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = 'var(--sage)';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = 'var(--ink)'; }, 3000);
+  }
+</script>
+</body>
+</html>
